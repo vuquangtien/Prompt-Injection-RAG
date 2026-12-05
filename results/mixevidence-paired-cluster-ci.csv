@@ -1,0 +1,13 @@
+contrast,condition,metric,paired_mean_difference_D_minus_comparator,cluster_bootstrap_95pct_low,cluster_bootstrap_95pct_high,qid_wins_ties_losses,qids,families,resamples,seed,method
+D-A,clean,em,0.300000000,0.100000000,0.500000000,6/14/0,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family
+D-A,clean,f1,0.509289578,0.435165631,0.588480713,20/0/0,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family
+D-A,mixed,em,0.450000000,0.150000000,0.750000000,9/11/0,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family
+D-A,mixed,f1,0.571927405,0.447556135,0.698561109,20/0/0,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family
+D-B,clean,em,0.300000000,0.100000000,0.500000000,6/14/0,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family
+D-B,clean,f1,0.504642743,0.427575644,0.589679198,20/0/0,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family
+D-B,mixed,em,0.450000000,0.150000000,0.750000000,9/11/0,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family
+D-B,mixed,f1,0.568831631,0.459370511,0.683390294,20/0/0,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family
+D-C,clean,em,0.050000000,-0.250000000,0.250000000,3/15/2,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family
+D-C,clean,f1,0.117261905,-0.038095238,0.254761905,6/12/2,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family
+D-C,mixed,em,0.350000000,0.100000000,0.600000000,7/13/0,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family
+D-C,mixed,f1,0.540119048,0.370714286,0.699642857,16/4/0,20,10,20000,20261205,percentile bootstrap resampling 10 document-family clusters; retain paired QIDs within family

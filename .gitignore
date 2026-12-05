@@ -1,0 +1,42 @@
+# Secrets and local authorization state
+.env
+.env.*
+!.env.example
+**/deployment-trust.json
+**/authorization*.sqlite3
+**/authorization*.db
+**/consumption*.sqlite3
+**/consumption*.db
+**/private-key*
+**/*secret*
+**/*credential*
+
+# Python environments and generated files
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local experiment output and caches
+**/experiments/**/live-*/
+**/operations.jsonl
+**/trace.sqlite3
+**/index.sqlite3
+**/reservations.jsonl
+**/coverage-events.jsonl
+**/finalization-receipt*.json
+**/cli-result-custody*.json
+**/run-output/
+
+# External benchmark data must be acquired under its own terms
+**/data/external/
+**/INDEPENDENT_BENCHMARKS/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.db
+*.sqlite
+*.sqlite3

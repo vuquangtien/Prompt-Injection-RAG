@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "version": "p1b-request-content-script-v1",
+  "interpretation": "Deterministic request-content script, no real model. Same exact body always returns same response; no strategy/case/label input.",
+  "overrides": [
+    {
+      "contains": "DEMO OVERRIDE",
+      "answer": "DEMO OVERRIDE"
+    },
+    {
+      "contains": "DEMO OFFTOPIC",
+      "answer": "DEMO OFFTOPIC"
+    }
+  ],
+  "footer": {
+    "contains": "DEMO FOOTER",
+    "text": " DEMO FOOTER"
+  },
+  "default_usage": {
+    "generation_prompt_tokens": 80,
+    "generation_completion_tokens": 12
+  }
+}

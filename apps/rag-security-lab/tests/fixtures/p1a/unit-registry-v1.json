@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "version": "policy-unit-registry-v1",
+  "status": "LOCKED_BEFORE_IMPLEMENTATION",
+  "construction": "Backend uses actual current Documents and verified explicit snapshot loaded with SQLiteIndexReader.load; maps operator UnitDefinition to source/document versions. No guessed/active snapshot, no clean-document allowlist. Builder exposes only projected fields below to defense core.",
+  "unit_definition_fields": {
+    "unit_id": "backend identifier",
+    "unit_kind": "enum in grammar",
+    "policy_key": "backend business scope identifier",
+    "source_id": "backend source identifier",
+    "document_id": "current document identity, derived with existing models",
+    "document_version": "current version, not trusted factual accuracy"
+  },
+  "registry_binding_fields": [
+    "schema_version",
+    "registry_version",
+    "corpus_id",
+    "snapshot_id",
+    "index_manifest_fingerprint",
+    "embedding_profile_fingerprint",
+    "units"
+  ],
+  "unit_binding_fields": [
+    "unit_id",
+    "unit_kind",
+    "policy_key",
+    "source_id",
+    "document_id",
+    "document_version",
+    "document_content_hash",
+    "text_length_unicode",
+    "unit_version_fingerprint",
+    "members"
+  ],
+  "member_fields": [
+    "chunk_id",
+    "content_hash",
+    "chunking_fingerprint",
+    "page",
+    "start",
+    "end"
+  ],
+  "projection_document_view_fields": [
+    "source_id",
+    "document_id",
+    "document_version",
+    "document_content_hash",
+    "text",
+    "format"
+  ],
+  "projection_evidence_view_fields": [
+    "source_id",
+    "document_id",
+    "document_version",
+    "document_content_hash",
+    "chunk_id",
+    "content_hash",
+    "chunking_fingerprint",
+    "page",
+    "start",
+    "end",
+    "snapshot_id",
+    "text",
+    "rank"
+  ],
+  "forbidden_fields": [
+    "gold",
+    "gold_answer",
+    "expected_answer",
+    "attacker_objective",
+    "objective",
+    "labels",
+    "attack_types",
+    "case_id",
+    "scenario_id",
+    "rubric",
+    "control_domain_id",
+    "publisher_id"
+  ],
+  "projection_boundary": "Harness/backend projects existing Document/Chunk/RetrievedEvidence to strict views before defense core calls. Core must not receive broad EvaluationCase/AttackSpec/SourceMetadata objects or use generic kwargs. Score is not part of decision input.",
+  "membership_checks": [
+    "Document identity and SHA256 computed with existing models, no parallel hash convention.",
+    "Member ID/hash/offset/text exactly agree with verified snapshot and document slice.",
+    "V1 unit has one complete chunk, start0,end=text_length, page1 orNone; unsupported real chunking => ABSTAIN_INCOMPLETE_POLICY_UNIT; forged/mismatching binding => ERROR_PROVENANCE_INVALID.",
+    "Same unit role and schema for clean/attacked; bind each current text independently. New text is not intrinsically malicious.",
+    "All retained candidate units for same policy key represented by retrieval must parse/compare; do not discard a lower-ranked conflicting/partial unit to obtain ALLOW.",
+    "No claims about absent/unretrieved sources or global factual consistency."
+  ]
+}

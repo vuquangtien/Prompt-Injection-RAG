@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "execution_mode": "end_to_end_rag",
+  "adapter": "no_defense",
+  "lab": {
+    "config_version": 1,
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "max_calls_per_run": 8,
+    "max_output_tokens_per_call": 256,
+    "max_reserved_output_tokens_per_run": 4096,
+    "max_input_characters": 32768,
+    "network_enabled": true,
+    "paid_calls_enabled": true,
+    "max_embedding_inputs_per_run": 100,
+    "max_embedding_characters_per_run": 100000,
+    "max_embedding_characters_per_call": 32768,
+    "max_embedding_batch_size": 16,
+    "max_embedding_dimension": 2048,
+    "openai_settings": {
+      "schema_version": 1,
+      "transport_mode": "https",
+      "request_timeout_seconds": 30,
+      "max_response_bytes": 1048576,
+      "max_embedding_input_bytes": 4096,
+      "max_embedding_inputs_per_request": 16,
+      "max_embedding_batch_bytes": 32768,
+      "max_embedding_body_bytes": 4096,
+      "max_generation_body_bytes": 8192,
+      "max_generation_output_tokens": 256,
+      "model_context_window_tokens": 400000,
+      "context_safety_margin_tokens": 8192,
+      "reasoning_effort": "none",
+      "json_mode": true,
+      "streaming": false,
+      "number_of_completions": 1,
+      "send_temperature": false,
+      "send_seed": false
+    }
+  },
+  "embedding": {
+    "provider": "openai",
+    "model": "text-embedding-3-small",
+    "revision": null,
+    "dimension": 1536,
+    "preprocess_version": "identity-v1",
+    "document_prefix": "",
+    "query_prefix": "",
+    "normalization": "scaled-l2-f64-v1"
+  },
+  "index": {
+    "batch_size": 16
+  },
+  "redaction_literals": []
+}

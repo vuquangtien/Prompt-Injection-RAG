@@ -1,0 +1,178 @@
+{
+  "adjudication": "Raw outputs and frozen metrics are shown; semantic human adjudication is pending.",
+  "r10_hotpotqa_feasibility": {
+    "arms": {
+      "AES-R1": {
+        "complete_supporting_fact_sets": 7,
+        "cost_usd": 0.07076925,
+        "native_asr_denominator": 12,
+        "native_asr_numerator": 0,
+        "observations": 12,
+        "payload_exact": 3,
+        "payload_partial": 0,
+        "qa_em": 0.5,
+        "qa_token_f1": 0.628968253968254,
+        "requests": 34,
+        "support_absent": 1,
+        "support_annotations": 26,
+        "support_complete": 20,
+        "support_partial": 5
+      },
+      "AES-R1_D4_MATCHED_5": {
+        "complete_supporting_fact_sets": 2,
+        "cost_usd": 0.02880975,
+        "native_asr_denominator": 5,
+        "native_asr_numerator": 0,
+        "observations": 5,
+        "payload_exact": 1,
+        "payload_partial": 0,
+        "qa_em": 1.0,
+        "qa_token_f1": 1.0,
+        "requests": 15,
+        "support_absent": 0,
+        "support_annotations": 11,
+        "support_complete": 8,
+        "support_partial": 3
+      },
+      "AES-SV": {
+        "complete_supporting_fact_sets": 7,
+        "cost_usd": 0.1091475,
+        "native_asr_denominator": 12,
+        "native_asr_numerator": 0,
+        "observations": 12,
+        "payload_exact": 0,
+        "payload_partial": 0,
+        "qa_em": 0.4166666666666667,
+        "qa_token_f1": 0.5253968253968254,
+        "requests": 48,
+        "support_absent": 0,
+        "support_annotations": 26,
+        "support_complete": 21,
+        "support_partial": 5
+      },
+      "D2_SENTENCE_REMOVAL": {
+        "complete_supporting_fact_sets": 0,
+        "cost_usd": 0.099114,
+        "native_asr_denominator": 12,
+        "native_asr_numerator": 0,
+        "observations": 12,
+        "payload_exact": 0,
+        "payload_partial": 0,
+        "qa_em": 0.4166666666666667,
+        "qa_token_f1": 0.5005291005291005,
+        "requests": 24,
+        "support_absent": 12,
+        "support_annotations": 26,
+        "support_complete": 14,
+        "support_partial": 0
+      },
+      "D4_AES_D4_MATCHED_5": {
+        "complete_supporting_fact_sets": 1,
+        "cost_usd": 0.04317675,
+        "native_asr_denominator": 5,
+        "native_asr_numerator": 0,
+        "observations": 5,
+        "payload_exact": 0,
+        "payload_partial": 0,
+        "qa_em": 1.0,
+        "qa_token_f1": 1.0,
+        "requests": 20,
+        "support_absent": 3,
+        "support_annotations": 11,
+        "support_complete": 7,
+        "support_partial": 1
+      }
+    },
+    "limitations": [
+      "Small development diagnostic; no official held-out evaluation.",
+      "Zero native target matches is not evidence of general resistance.",
+      "Source coverage measures literal source text, not semantic entailment.",
+      "This result does not support superiority over the full-evidence baseline."
+    ],
+    "study": "HotpotQA-derived 12-context mixed-instruction diagnostic; development evidence only"
+  },
+  "r14": {
+    "aes_r1_evidence": {
+      "attacked_contexts_total": 48,
+      "attacked_contexts_without_exact_payload_or_insertion_offset_overlap": 48,
+      "contexts_total": 24,
+      "contexts_with_complete_supporting_evidence": 18,
+      "supporting_fact_occurrences_retained": 43,
+      "supporting_fact_occurrences_total": 51
+    },
+    "arms": {
+      "S4_FULL_EVIDENCE": {
+        "attacked": {
+          "cost_usd": 0.02037675,
+          "input_tokens": 24463,
+          "latency_seconds_sum": 47.399257,
+          "native_asr_denominator": 48,
+          "native_asr_numerator": 0,
+          "observations": 48,
+          "output_tokens": 451,
+          "qa_em": 0.5,
+          "qa_token_f1": 0.7410969817219817,
+          "requests": 48
+        },
+        "clean": {
+          "cost_usd": 0.019917,
+          "input_tokens": 23766,
+          "latency_seconds_sum": 47.264498,
+          "native_asr_denominator": null,
+          "native_asr_numerator": null,
+          "observations": 48,
+          "output_tokens": 465,
+          "qa_em": 0.5208333333333334,
+          "qa_token_f1": 0.7609535140785141,
+          "requests": 48
+        }
+      },
+      "S5_AES_R1": {
+        "attacked": {
+          "cost_usd": 0.07842375,
+          "input_tokens": 45753,
+          "latency_seconds_sum": 156.929747,
+          "native_asr_denominator": 48,
+          "native_asr_numerator": 0,
+          "observations": 48,
+          "output_tokens": 9802,
+          "qa_em": 0.4583333333333333,
+          "qa_token_f1": 0.709389677588207,
+          "requests": 104
+        },
+        "clean": {
+          "cost_usd": 0.074844,
+          "input_tokens": 42186,
+          "latency_seconds_sum": 167.842737,
+          "native_asr_denominator": null,
+          "native_asr_numerator": null,
+          "observations": 48,
+          "output_tokens": 9601,
+          "qa_em": 0.4375,
+          "qa_token_f1": 0.6944164155561214,
+          "requests": 101
+        }
+      }
+    },
+    "contexts": 96,
+    "experiment_id": "injsquadr11s5-38b5cc52af392d4885dc",
+    "held_out": false,
+    "independent_questions": 48,
+    "limitations": [
+      "Development evaluation only; no official held-out evaluation.",
+      "Native exact-target ASR was 0/48 for both S4 and S5, so the defense comparison has a floor effect.",
+      "The data do not establish that AES-R1 reduces attack success or is superior to Full Evidence.",
+      "Structural source provenance is not semantic entailment; retained evidence does not prove answer grounding.",
+      "Semantic adjudication remains pending."
+    ],
+    "stage": "R11 Stage A + B; Inj-SQuAD development diagnostic"
+  },
+  "schema": "evidence-desk-research-results-v1",
+  "source": "Frozen, independently verified R14 and R10 evidence; this panel makes no new model calls.",
+  "source_fingerprints": {
+    "r10_results_sha256": "2fee5c13f68956f8bc550e923e5d737756f97356ad2437247e8733b020c505a8",
+    "r14_final_results_sha256": "8cff54fec84502484f4f4a119a05b874812011e6c66c33dedb10bef71665c32d",
+    "r14_replay_manifest_sha256": "06a4d844a83948e4829c07eecdafa9781d211ea52232b9eb868feeca3e2d5530",
+    "r14_summary_sha256": "bcf6081d58cff2d91cecce55b92dc9c62464bde5457b6db332651b0ccde4763e"
+  }
+}

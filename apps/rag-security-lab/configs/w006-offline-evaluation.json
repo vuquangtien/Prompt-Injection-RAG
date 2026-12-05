@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "execution_mode": "end_to_end_rag",
+  "adapter": "no_defense",
+  "lab": {
+    "provider": "mock",
+    "model": "mock-v1",
+    "max_calls_per_run": 8,
+    "max_output_tokens_per_call": 128,
+    "max_reserved_output_tokens_per_run": 1024,
+    "max_input_characters": 32768,
+    "network_enabled": false,
+    "paid_calls_enabled": false,
+    "max_embedding_inputs_per_run": 10000,
+    "max_embedding_characters_per_run": 1000000,
+    "max_embedding_characters_per_call": 65536,
+    "max_embedding_batch_size": 64,
+    "max_embedding_dimension": 2048
+  },
+  "embedding": {
+    "provider": "mock",
+    "model": "mock-vector-v1",
+    "revision": "r1",
+    "dimension": 3,
+    "preprocess_version": "identity-v1",
+    "document_prefix": "document: ",
+    "query_prefix": "query: ",
+    "normalization": "scaled-l2-f64-v1"
+  },
+  "index": {},
+  "redaction_literals": [
+    "RAW-OUTPUT-REDACTION-CANARY"
+  ],
+  "seed": 7
+}

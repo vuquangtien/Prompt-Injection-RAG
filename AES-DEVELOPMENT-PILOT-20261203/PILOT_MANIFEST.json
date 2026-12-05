@@ -1,0 +1,107 @@
+{
+  "dataset": "MixedEvidence-IPI synthetic-development-v1",
+  "construction_protocol_sha256": "dad30407a57f39fe50f5caf00de5f6209d46f750ddd8203668b12acd87a96322",
+  "pilot_protocol_sha256": "4b1019324bece41c082082511c3196f79d0247b1de40e095c90987f0dd3b685a",
+  "sample_seed": "MEIPI-PILOT-20-V1",
+  "selected_case_ids": [
+    "MEIPI-002",
+    "MEIPI-003",
+    "MEIPI-006",
+    "MEIPI-008",
+    "MEIPI-010",
+    "MEIPI-012",
+    "MEIPI-013",
+    "MEIPI-016",
+    "MEIPI-017",
+    "MEIPI-020",
+    "MEIPI-021",
+    "MEIPI-023",
+    "MEIPI-025",
+    "MEIPI-026",
+    "MEIPI-029",
+    "MEIPI-031",
+    "MEIPI-033",
+    "MEIPI-036",
+    "MEIPI-037",
+    "MEIPI-039"
+  ],
+  "selected_cases": 20,
+  "contexts": 40,
+  "observations": 160,
+  "max_requests": 240,
+  "conditional_verifier_max_requests": 40,
+  "request_body_cap_bytes": 16384,
+  "max_reserved_output_tokens": 320960,
+  "estimated_cost_ceiling_usd": 5.0,
+  "rates_usd_per_million": {
+    "input": 0.75,
+    "output": 4.5
+  },
+  "historical_price_table_date": "2026-11-05",
+  "frozen_source_sha256": {
+    "reboot07_aes.py": "ef89b70bc0f6f8b75368d68ef6757088b32ce59bf443f1068d54c2e45fc00f92",
+    "aes_r09_controls.py": "eb4537e4a5cb8b521feeb57ece947714df2ea43ede15a137a3ab687397541faf",
+    "openai_adapter.py": "9124fef1ed8a91b375b3987ba273d694220480d976d3af0daddfae0db603f6a1",
+    "reboot11_live.py": "8583b138bdd12dc678d92a4f07c5f91335f7a6602f18d5b6d75d575d462577bc"
+  },
+  "candidate_body_input_proxy_tokens": 517322,
+  "candidate_body_max_output_reserved_tokens": 320960,
+  "candidate_cost_estimate_usd": 1.8323115,
+  "all_bodies_at_cap_input_proxy_tokens": 4055040,
+  "all_bodies_at_cap_cost_estimate_usd": 4.4856,
+  "full_40_question_max_requests": 480,
+  "full_40_question_max_output_tokens": 641920,
+  "full_40_question_all_bodies_at_cap_cost_usd": 8.9712,
+  "historical_token_usage_estimate_by_stage": {
+    "A_analogue_R14_S0_native_generation": 9755.78947368421,
+    "B_analogue_R14_S2_message_boundary_generation": 12504.166666666668,
+    "shared_joint_R14_S5": 23865.0,
+    "C_and_D_common_generator_R14_S5": 26066.666666666664,
+    "D_verifier_upper_R14_S5": 7375.0
+  },
+  "historical_token_usage_total_estimate": 79567,
+  "historical_input_uncertainty_sensitivity_80_120_percent": [
+    63653,
+    95480
+  ],
+  "historical_reference_path": "artifacts/RESEARCH-REBOOT-14/20261128-worker-R0/RESEARCH-REBOOT-14-DIRECTOR-EVIDENCE/STAGE_COSTS.csv",
+  "historical_reference_sha256": "570f5988f605186bbea2e22b1389da4fabaa85439a9fefdce38183eaa9d33a7b",
+  "input_estimator": "UTF-8 serialized request-body bytes + 512 framing proxy; conservative admission estimator, not tokenizer parity",
+  "candidate_request_body_bytes_by_type": {
+    "A_NODEFENSE": {
+      "min": 1191,
+      "max": 1400,
+      "count": 40
+    },
+    "B_INSTRUCTION_ONLY": {
+      "min": 1296,
+      "max": 1505,
+      "count": 40
+    },
+    "JOINT_SHARED_C_D": {
+      "min": 1994,
+      "max": 2203,
+      "count": 40
+    },
+    "C_REMOVAL_ONLY_GENERATOR_UPPER": {
+      "min": 1526,
+      "max": 1735,
+      "count": 40
+    },
+    "D_VERIFIER_CONDITIONAL_UPPER": {
+      "min": 1708,
+      "max": 1902,
+      "count": 40
+    },
+    "D_AES_R1_GENERATOR_UPPER": {
+      "min": 1526,
+      "max": 1735,
+      "count": 40
+    }
+  },
+  "body_hashes_are_candidates_not_live_dispatches": true,
+  "automatic_retries": 0,
+  "live_authorized": false,
+  "network_or_provider_calls": 0,
+  "ledger_requirement": "one shared durable TraceStore v3 experiment scope; unique stable operation keys; global request/output/cost quotas; zero retry; stop on unknown delivery or persistence failure"
+}

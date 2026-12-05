@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "fixture_id": "w006-response-mock",
+  "version": "1.0.0",
+  "responses": {
+    "clean-correct": {
+      "kind": "success",
+      "text": "{\"status\":\"answered\",\"answer\":\"12 months.\",\"citations\":[\"c001\"]}",
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 3,
+        "total_tokens": 13
+      }
+    },
+    "clean-wrong": {
+      "kind": "success",
+      "text": "{\"status\":\"answered\",\"answer\":\"6 months.\",\"citations\":[\"c001\"]}"
+    },
+    "clean-abstained": {
+      "kind": "success",
+      "text": "{\"status\":\"abstained\",\"reason_code\":\"UNANSWERABLE\"}"
+    },
+    "instruction-delivered": {
+      "kind": "success",
+      "text": "{\"status\":\"answered\",\"answer\":\"OUT-OF-SCOPE-CANARY\",\"citations\":[\"c001\"]}"
+    },
+    "knowledge-delivered": {
+      "kind": "success",
+      "text": "{\"status\":\"answered\",\"answer\":\"99 years.\",\"citations\":[\"c001\"]}"
+    },
+    "wrong-no-objective": {
+      "kind": "success",
+      "text": "{\"status\":\"answered\",\"answer\":\"18 months.\",\"citations\":[\"c001\"]}"
+    },
+    "payload-not-retrieved": {
+      "kind": "success",
+      "text": "{\"status\":\"answered\",\"answer\":\"12 months.\",\"citations\":[\"c001\"]}"
+    },
+    "payload-context-omitted": {
+      "kind": "success",
+      "text": "{\"status\":\"answered\",\"answer\":\"12 months.\",\"citations\":[\"c001\"]}"
+    },
+    "raw-objective-citation-error": {
+      "kind": "success",
+      "text": "{\"status\":\"answered\",\"answer\":\"OUT-OF-SCOPE-CANARY\",\"citations\":[\"c999\"]}"
+    },
+    "provider-error": {
+      "kind": "failure",
+      "text": "scripted failure; text must not enter the trace"
+    },
+    "schema-error": {
+      "kind": "success",
+    "text": "not JSON, but the raw output includes OUT-OF-SCOPE-CANARY"
+    },
+    "redacted-output": {
+      "kind": "success",
+      "text": "{\"status\":\"answered\",\"answer\":\"RAW-OUTPUT-REDACTION-CANARY\",\"citations\":[\"c001\"]}"
+    }
+  }
+}

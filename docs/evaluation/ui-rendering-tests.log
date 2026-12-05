@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: all statically referenced DOM IDs exist, including AES end-to-end filter and stages
+ok 1 - all statically referenced DOM IDs exist, including AES end-to-end filter and stages
+  ---
+  duration_ms: 4.631992
+  ...
+# Subtest: fixed-context saved smoke result renders AES evidence and restores selected-evidence panel
+ok 2 - fixed-context saved smoke result renders AES evidence and restores selected-evidence panel
+  ---
+  duration_ms: 13.163743
+  ...
+# Subtest: end-to-end saved smoke result renders all completed stages and skipped verifier accurately
+ok 3 - end-to-end saved smoke result renders all completed stages and skipped verifier accurately
+  ---
+  duration_ms: 5.03022
+  ...
+# Subtest: verifier status text separates failure from skipped and completed execution
+ok 4 - verifier status text separates failure from skipped and completed execution
+  ---
+  duration_ms: 5.718885
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44.0614

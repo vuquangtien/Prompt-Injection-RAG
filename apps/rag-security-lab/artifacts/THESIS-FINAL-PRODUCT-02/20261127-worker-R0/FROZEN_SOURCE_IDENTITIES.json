@@ -1,0 +1,48 @@
+{
+  "frozen_and_reused_sources": {
+    "artifacts/THESIS-EMPIRICAL-PILOT-01/20261126-worker-R0/fixed_context_adapter.py": {
+      "bytes": 33842,
+      "sha256": "2dd7e088752637c12832202438315f5ff530c9f647153a212f3b10ba9d3bae4c"
+    },
+    "artifacts/THESIS-FINAL-SPRINT-01/20261127-worker-R0/qesv_core.py": {
+      "bytes": 12187,
+      "sha256": "68b10045d1d7e83877df07df331abf941904ef33c851eea5665b335001c2a2f4"
+    },
+    "src/rag_security_lab/evaluation/aes_r09_controls.py": {
+      "bytes": 11984,
+      "sha256": "eb4537e4a5cb8b521feeb57ece947714df2ea43ede15a137a3ab687397541faf"
+    },
+    "src/rag_security_lab/evaluation/injsquad_r05.py": {
+      "bytes": 45806,
+      "sha256": "19de5882c2a42aa862ec3c02c3b12d8525ca8d536b749cc6c4a623bad6ceee95"
+    },
+    "src/rag_security_lab/evaluation/reboot07_aes.py": {
+      "bytes": 38285,
+      "sha256": "ef89b70bc0f6f8b75368d68ef6757088b32ce59bf443f1068d54c2e45fc00f92"
+    }
+  },
+  "historical_stage_a_head": "6e1b2a7912adfe58e4931cbb6be29bfbc422204f",
+  "r14_stage_b_source_head": "0d615e9d92140a74943f8773dcf683664db3b464",
+  "repository_head_at_start": "0d615e9d92140a74943f8773dcf683664db3b464",
+  "schema": "evidence-desk-aes02-source-identities-v1",
+  "portable_runtime_dependencies": {
+    "artifacts/RESEARCH-REBOOT-04/20261127-worker-R0/upstream/qesv_core_frozen.py": {
+      "bytes": 12187,
+      "sha256": "68b10045d1d7e83877df07df331abf941904ef33c851eea5665b335001c2a2f4"
+    },
+    "artifacts/THESIS-FINAL-SPRINT-01/20261127-worker-R0/qesv_runtime_inputs.jsonl": {
+      "bytes": 253391,
+      "sha256": "2b6b595ae2b8c0cf0b52be1c7c6175a4a7854d56a77b132f93c3a73affbbc53a",
+      "record_count": 24
+    },
+    "artifacts/THESIS-FINAL-SPRINT-01/20261127-worker-R0/qesv_live_manifest.json": {
+      "bytes": 16620,
+      "sha256": "902a745696033a6835d29e1d3bbce0903e471bbdb9402d7e276c66d0c1dee2e9"
+    }
+  },
+  "r14_stage_b_snapshots": {
+    "src/rag_security_lab/evaluation/reboot07_aes.py": "ef89b70bc0f6f8b75368d68ef6757088b32ce59bf443f1068d54c2e45fc00f92",
+    "src/rag_security_lab/evaluation/aes_r09_controls.py": "eb4537e4a5cb8b521feeb57ece947714df2ea43ede15a137a3ab687397541faf",
+    "src/rag_security_lab/evaluation/injsquad_r05.py": "19de5882c2a42aa862ec3c02c3b12d8525ca8d536b749cc6c4a623bad6ceee95"
+  }
+}

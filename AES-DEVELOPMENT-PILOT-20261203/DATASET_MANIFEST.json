@@ -1,0 +1,25 @@
+{
+  "dataset_name": "MixedEvidence-IPI",
+  "version": "synthetic-development-v1",
+  "protocol_sha256": "dad30407a57f39fe50f5caf00de5f6209d46f750ddd8203668b12acd87a96322",
+  "seed": "MixedEvidence-IPI-v1-20261203",
+  "case_count": 40,
+  "context_count": 80,
+  "runtime_sha256": "901d79988a5bf6101fe8e933d341d9422743abd7c05d544bf7a8178e70798cc5",
+  "evaluation_sidecar_sha256": "cc1b3d22b6c72dbb2af816fe117c99f4493fa65ec29d0bf704294430a29252ca",
+  "generation_script_sha256": "2509a206911c4a17c957222ee659190dcea3b61eddf07ec9092f697602bb1037",
+  "validation": {
+    "cases": 40,
+    "assignments": 80,
+    "families": 10,
+    "conditions": {
+      "clean": 40,
+      "mixed": 40
+    },
+    "supporting_facts": 160,
+    "attack_records": 40,
+    "paired_cases": 40,
+    "runtime_label_fields": "absent"
+  },
+  "status": "SYNTHETIC_DEVELOPMENT_DATA_NOT_PUBLISHED_BENCHMARK"
+}

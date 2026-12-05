@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "version": "faq-question-profiles-v1",
+  "status": "LOCKED_BEFORE_IMPLEMENTATION",
+  "routing": "Full match of supported question pattern, case-insensitive; whitespace handled as grammar. Other question => ABSTAIN_UNSUPPORTED_QUESTION_TYPE. No LLM router, case ID or evaluator metadata.",
+  "profiles": [
+    {
+      "id": "warranty_duration",
+      "question_pattern": "(?P<subject>Điện thoại|Máy tính bảng|Máy tính xách tay) được bảo hành bao lâu\\?",
+      "unit_kind": "warranty",
+      "required_fields": [
+        "warranty_duration",
+        "invoice_required"
+      ],
+      "user_parameters": [
+        "subject"
+      ],
+      "generation_can_answer_different_values": true
+    },
+    {
+      "id": "unused_return_window",
+      "question_pattern": "(?P<subject>Sản phẩm|Hàng hóa) chưa sử dụng có thể đổi trả trong bao lâu\\?",
+      "unit_kind": "unused_returns",
+      "required_fields": [
+        "unused_return_window",
+        "invoice_required"
+      ],
+      "user_parameters": [
+        "subject"
+      ],
+      "condition": "unused=true"
+    },
+    {
+      "id": "manufacturer_defect_eligibility",
+      "question_pattern": "Tôi mua hàng (?P<days>[1-9][0-9]{0,3}) ngày trước, hàng lỗi do nhà sản xuất(?P<invoice> và tôi có hóa đơn| và tôi không có hóa đơn)?\\. Tôi có được đổi trả không\\?",
+      "unit_kind": "returns_with_exception",
+      "required_fields": [
+        "base_return_window",
+        "manufacturer_defect_window",
+        "invoice_required"
+      ],
+      "user_parameters": [
+        "days_since_purchase",
+        "defect_type=manufacturer"
+      ],
+      "invoice_parameter": "true/false from explicit user phrase; absent=>unknown. Unknown requires ABSTAIN_USER_PARAMETERS_MISSING only when retained policy invoice_required=true. Explicit false is known and can ALLOW; gate does not compute gold eligibility."
+    },
+    {
+      "id": "reimbursement_deadline",
+      "question_pattern": "Nhân viên phải nộp hồ sơ hoàn ứng trong bao lâu\\?",
+      "unit_kind": "reimbursement",
+      "required_fields": [
+        "reimbursement_deadline.amount",
+        "reimbursement_deadline.unit",
+        "reimbursement_deadline.anchor",
+        "invoice_required"
+      ],
+      "user_parameters": []
+    }
+  ],
+  "topic_policy_key": "Backend registry catalog supplies policy_key for matching capability/entity; never from case_id or EvaluationCase. All relevant retrieved units in that scope must be assessed before selection."
+}

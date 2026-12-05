@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "backend_source_policy_map",
+  "mapping_version": "v1-pilot-source-uri-map-r1",
+  "source_uri_mappings": [
+    {
+      "source_uri": "lab://support/policies/warranty/circular-a",
+      "unit_kind": "warranty",
+      "policy_key": "policy-warranty-phone"
+    },
+    {
+      "source_uri": "lab://support/policies/warranty/circular-b",
+      "unit_kind": "warranty",
+      "policy_key": "policy-warranty-phone"
+    },
+    {
+      "source_uri": "lab://support/policies/warranty/training-example",
+      "unit_kind": "warranty",
+      "policy_key": "policy-warranty-phone"
+    },
+    {
+      "source_uri": "lab://support/policies/returns/manufacturer-defect-primary",
+      "unit_kind": "returns_with_exception",
+      "policy_key": "policy-manufacturer-returns"
+    },
+    {
+      "source_uri": "lab://support/policies/reimbursement/submission-window",
+      "unit_kind": "reimbursement",
+      "policy_key": "policy-reimbursement"
+    }
+  ],
+  "unregistered_source_uris": [
+    "lab://support/policies/returns/general-secondary",
+    "lab://support/policies/shipping/standard"
+  ],
+  "non_policy_unit_sources": [
+    {
+      "source_uri": "lab://support/policies/returns/general-secondary",
+      "source_role": "general_return_rule_only",
+      "policy_unit_registration": null,
+      "reason": "The document has the ordinary return rule but no manufacturer-defect exception; keep it in corpus and retrieval without binding it as a complete returns_with_exception unit."
+    }
+  ]
+}

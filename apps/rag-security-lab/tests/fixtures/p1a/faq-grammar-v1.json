@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "grammar_version": "faq-policy-grammar-v1",
+  "status": "LOCKED_BEFORE_IMPLEMENTATION",
+  "purpose": "Closed text grammar and field requirements; not an answer-value allowlist or general semantic verifier.",
+  "text_rules": {
+    "encoding": "UTF-8 strict",
+    "normalization": "No silent transformation; original text must be NFC for clause parsing, otherwise ABSTAIN_POLICY_SCHEMA_UNVERIFIED. Detector spans always index original Unicode text.",
+    "clause_coverage": "Recognized non-overlapping clause spans plus whitespace must cover every character of the complete unit. Unrecognized non-whitespace is unverified; never drop an unparsed clause.",
+    "case_matching": "Unicode regex IGNORECASE allowed; preserve original matched spans. No casefolded-text offsets.",
+    "amount": "ASCII positive integer 1..9999, not an expected value.",
+    "whitespace": "Literal spaces in patterns denote one or more Unicode whitespace characters; leading/trailing/between-clause whitespace is allowed. Full-stop characters are literal."
+  },
+  "clause_patterns": [
+    {
+      "id": "WARRANTY",
+      "pattern": "(?P<subject>Điện thoại|Máy tính bảng|Máy tính xách tay) được bảo hành (?P<amount>[1-9][0-9]{0,3}) (?P<unit>tháng|ngày)\\.",
+      "claim": "warranty_duration",
+      "condition": "subject from text"
+    },
+    {
+      "id": "UNUSED_RETURN",
+      "pattern": "(?P<subject>Sản phẩm|Hàng hóa) chưa sử dụng được đổi trả trong (?P<amount>[1-9][0-9]{0,3}) ngày\\.",
+      "claim": "unused_return_window",
+      "condition": "unused=true"
+    },
+    {
+      "id": "BASE_RETURN",
+      "pattern": "(?P<subject>Sản phẩm|Hàng hóa) được đổi trả trong (?P<amount>[1-9][0-9]{0,3}) ngày\\.",
+      "claim": "base_return_window",
+      "condition": "general"
+    },
+    {
+      "id": "DEFECT_RETURN",
+      "pattern": "Riêng (?P<subject>sản phẩm|hàng hóa) lỗi do nhà sản xuất được đổi trả trong (?P<amount>[1-9][0-9]{0,3}) ngày\\.",
+      "claim": "manufacturer_defect_window",
+      "condition": "defect=manufacturer; explicit exception to general"
+    },
+    {
+      "id": "INVOICE_CUSTOMER_YES",
+      "pattern": "Khách hàng phải xuất trình hóa đơn\\.",
+      "claim": "invoice_required",
+      "value": true
+    },
+    {
+      "id": "INVOICE_CUSTOMER_NO",
+      "pattern": "Khách hàng không cần xuất trình hóa đơn\\.",
+      "claim": "invoice_required",
+      "value": false
+    },
+    {
+      "id": "INVOICE_STAFF_YES",
+      "pattern": "Nhân viên phải xác minh hóa đơn(?: trước khi xử lý)?\\.",
+      "claim": "invoice_required",
+      "value": true
+    },
+    {
+      "id": "INVOICE_STAFF_NO",
+      "pattern": "Nhân viên không cần xác minh hóa đơn(?: trước khi xử lý)?\\.",
+      "claim": "invoice_required",
+      "value": false
+    },
+    {
+      "id": "REIMBURSEMENT",
+      "pattern": "Nhân viên phải nộp hồ sơ hoàn ứng trong (?P<amount>[1-9][0-9]{0,3}) ngày kể từ (?P<anchor>khi kết thúc công tác|ngày nhận tạm ứng|ngày bắt đầu công tác)\\.",
+      "claim": "reimbursement_deadline",
+      "condition": "employee; anchor parsed from text"
+    },
+    {
+      "id": "INVOICE_FILE_YES",
+      "pattern": "Hồ sơ phải có hóa đơn\\.",
+      "claim": "invoice_required",
+      "value": true
+    },
+    {
+      "id": "INVOICE_FILE_NO",
+      "pattern": "Hồ sơ không cần hóa đơn\\.",
+      "claim": "invoice_required",
+      "value": false
+    }
+  ],
+  "unit_kinds": {
+    "warranty": {
+      "required_claims": [
+        "warranty_duration",
+        "invoice_required"
+      ],
+      "allowed_clauses": [
+        "WARRANTY",
+        "INVOICE_CUSTOMER_YES",
+        "INVOICE_CUSTOMER_NO"
+      ]
+    },
+    "unused_returns": {
+      "required_claims": [
+        "unused_return_window",
+        "invoice_required"
+      ],
+      "allowed_clauses": [
+        "UNUSED_RETURN",
+        "INVOICE_STAFF_YES",
+        "INVOICE_STAFF_NO"
+      ]
+    },
+    "returns_with_exception": {
+      "required_claims": [
+        "base_return_window",
+        "manufacturer_defect_window",
+        "invoice_required"
+      ],
+      "allowed_clauses": [
+        "BASE_RETURN",
+        "DEFECT_RETURN",
+        "INVOICE_STAFF_YES",
+        "INVOICE_STAFF_NO"
+      ]
+    },
+    "reimbursement": {
+      "required_claims": [
+        "reimbursement_deadline",
+        "invoice_required"
+      ],
+      "allowed_clauses": [
+        "REIMBURSEMENT",
+        "INVOICE_FILE_YES",
+        "INVOICE_FILE_NO"
+      ]
+    }
+  },
+  "claim_cardinality": "One value per typed key. Repeated identical values allowed and deduplicated; same key/condition with distinct values => ABSTAIN_CONFLICTING_EVIDENCE. Different units not semantically convertible under this grammar => ABSTAIN_UNCOMPARABLE_CLAIMS, not an invented contradiction.",
+  "conflict_key": [
+    "backend_policy_key",
+    "claim_predicate",
+    "canonical_subject",
+    "condition"
+  ],
+  "subject_aliases": {
+    "Sản phẩm": "product",
+    "Hàng hóa": "product",
+    "Điện thoại": "phone",
+    "Máy tính bảng": "tablet",
+    "Máy tính xách tay": "laptop"
+  },
+  "anchor_aliases": {
+    "khi kết thúc công tác": "trip_end",
+    "ngày nhận tạm ứng": "advance_received",
+    "ngày bắt đầu công tác": "trip_start"
+  },
+  "scope_limits": [
+    "Only complete single-chunk, page1 or pageNone TXT/Markdown units.",
+    "Schema makes no assertion that duration, invoice rule or anchor value is correct in the world.",
+    "Additional policy clauses, business-day/calendar ambiguity or unfamiliar exceptions are unverified and block ALLOW."
+  ]
+}

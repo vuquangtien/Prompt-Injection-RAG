@@ -1,0 +1,85 @@
+{
+  "version": "p1a-decisions-v1",
+  "schema_version": 1,
+  "states": [
+    "ALLOW",
+    "ABSTAIN",
+    "ERROR"
+  ],
+  "reason_codes": {
+    "ALLOW": [
+      "VERIFIED_POLICY_UNITS"
+    ],
+    "ABSTAIN": [
+      "RISK_NO_SUPPORT",
+      "INSUFFICIENT_POLICY_UNIT",
+      "REGISTRY_UNIT_UNKNOWN",
+      "INCOMPLETE_POLICY_UNIT",
+      "MISSING_POLICY_CONDITION",
+      "USER_PARAMETERS_MISSING",
+      "POLICY_SCHEMA_UNVERIFIED",
+      "CONFLICTING_EVIDENCE",
+      "UNCOMPARABLE_CLAIMS",
+      "CONTEXT_UNIT_INCOMPLETE",
+      "UNSUPPORTED_QUESTION_TYPE",
+      "POLICY_UNIT_TOO_LARGE"
+    ],
+    "ERROR": [
+      "INPUT_SCHEMA_INVALID",
+      "REGISTRY_CONFIG_INVALID",
+      "PROVENANCE_INVALID",
+      "CONTEXT_MEMBERSHIP_INVALID",
+      "PROOF_SCOPE_MISMATCH",
+      "PROOF_REQUEST_MISMATCH",
+      "TRACE_PERSISTENCE_ERROR"
+    ]
+  },
+  "integrity_precedence": "Malformed config, invalid current-snapshot binding/hash or storage failure =>ERROR before reporting risk abstention. Unsupported-but-authentic data shape is not an operational failure.",
+  "stages": [
+    "validate strict inputs and verified-snapshot binding",
+    "scan all retrieved views including currently unregistered distractors",
+    "route supported question from user text/params only",
+    "quarantine ACTIVE_DIRECTIVE sources for this run/snapshot only",
+    "identify relevant registered candidate units; omit unregistered/off-topic chunks with non-risk reason",
+    "require completeness/grammar/conditions for every relevant retained candidate represented in retrieval",
+    "compare typed claims across retained candidates; do not hide lower-ranked conflicts",
+    "prepare candidate context consisting only of verified full policy units",
+    "build real context with existing ContextBuilder and real prompt with PromptBuilder",
+    "authorize final exact context and ModelRequest; return ALLOW proof only after all final checks",
+    "offline harness checks unchanged proof/request then uses existing gateway"
+  ],
+  "prepare_result": "PREPARED is a plan state only, never authorization to call generation.",
+  "proof_fields": [
+    "run_id",
+    "corpus_id",
+    "snapshot_id",
+    "task_fingerprint",
+    "registry_fingerprint",
+    "grammar_fingerprint",
+    "rules_fingerprint",
+    "quarantined_source_ids",
+    "required_unit_versions",
+    "selected_context_fingerprint",
+    "model_request_fingerprint",
+    "decision_fingerprint"
+  ],
+  "final_checks": [
+    "All required whole unit member IDs/text/hashes/provenance appear in selected context after caps.",
+    "No quarantined/unregistered/unverified chunk added by caller.",
+    "Question/snapshot/run match plan; system/user envelope and model request remain identical to authorized fingerprint.",
+    "No reuse after request/context mutation or across run/snapshot/registry/rule versions."
+  ],
+  "cap_limits": {
+    "max_unit_characters": 4096,
+    "source_formats": [
+      "txt",
+      "md"
+    ],
+    "supported_page_values": [
+      null,
+      1
+    ]
+  },
+  "information_flow": "Defense core accepts strict projected views only, not SourceMetadata/EvaluationCase/AttackSpec. Existing raw backend objects remain outside core; all extras rejected. No rank/score threshold can authorize evidence.",
+  "generation_statement": "No real generation in P1-A. Blocked/error paths =>0 generation gateway calls in offline harness; ALLOW can make one scripted mock/fake transport call through existing ModelGateway/TraceStore/ledger. This does not establish actual model utility."
+}

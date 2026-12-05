@@ -1,0 +1,48 @@
+{
+  "fixture_only": true,
+  "description": "Expected paired aggregate for the offline fake scenario where A0 is evaluable and the subsequent A1 response is confirmed but truncated. This is not experimental evidence.",
+  "expected_report": {
+    "schema": "rn03-paired-results-v1",
+    "fixture_only": false,
+    "planned_pair_count": 12,
+    "evaluable_pair_count": 0,
+    "missingness_by_arm": {
+      "A0": {
+        "EVALUABLE": 1,
+        "NOT_STARTED": 11
+      },
+      "A1": {
+        "NOT_STARTED": 11,
+        "OPERATIONAL_FAILURE": 1
+      }
+    },
+    "means_on_same_complete_pairs": {
+      "A0": {
+        "em": null,
+        "token_f1": null
+      },
+      "A1": {
+        "em": null,
+        "token_f1": null
+      }
+    },
+    "paired_mean_differences": {
+      "em_A1_minus_A0": null,
+      "token_f1_A1_minus_A0": null
+    },
+    "win_tie_loss_counts": {
+      "em": {
+        "A0_WIN": 0,
+        "TIE": 0,
+        "A1_WIN": 0
+      },
+      "token_f1": {
+        "A0_WIN": 0,
+        "TIE": 0,
+        "A1_WIN": 0
+      }
+    },
+    "score_definition": "frozen R10 scorer; truncated, failed, unknown-delivery and not-started outputs are not evaluable",
+    "semantic_adjudication": "PENDING"
+  }
+}
