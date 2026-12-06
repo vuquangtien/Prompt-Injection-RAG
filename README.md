@@ -1,11 +1,5 @@
 # Prompt-Injection-RAG
 
-**Evidence Desk và AES-R1 — mã nguồn, thí nghiệm và kết quả cho đồ án tốt nghiệp**
-
-Đây là bản local để chủ sở hữu xem xét trước khi tự stage/commit/push. Repository đóng gói mã nguồn Evidence Desk, AES-R1 đã đóng băng, các bộ chạy thí nghiệm MixedEvidence-IPI và PIArena R06, bộ dữ liệu phát triển tổng hợp MixedEvidence-IPI, cùng các kết quả thực nghiệm đã được kiểm tra.
-
-> **Giới hạn trạng thái:** PIArena là một lần chạy dừng sớm, không phải thí nghiệm hoàn chỉnh. MixedEvidence-IPI là pilot phát triển tổng hợp. Các kết quả lexical/target-marker không thay thế đánh giá ngữ nghĩa của con người. Chưa có nhãn người đánh giá độc lập trong gói này.
-
 ## Bài toán và phương pháp
 
 Trong RAG, tài liệu được truy hồi có thể chứa chỉ dẫn độc hại gián tiếp cùng thông tin hữu ích. AES-R1 (*Adaptive Evidence Salvaging*) xử lý nguồn theo các quyết định KEEP, DROP hoặc SALVAGE; Python kiểm tra trích dẫn có đúng nguồn và đúng offset; các trích đoạn SALVAGE hợp lệ mới đi qua bộ xác minh an toàn có điều kiện. KEEP không được xác minh an toàn độc lập. Provenance cấu trúc không chứng minh tính đúng sự thật hay suy luận ngữ nghĩa.
